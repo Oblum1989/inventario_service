@@ -8,7 +8,12 @@ Rails.application.routes.draw do
   Rails.application.routes.draw do
     namespace :api do
       namespace :v1 do
-        resources :ingredients, only: [:index, :create, :update, :destroy]
+        resources :ingredients, only: [ :index, :create, :update, :destroy, :show ] do
+          member do
+            get :check_availability
+            post :reduce_stock
+          end
+        end
       end
     end
   end
