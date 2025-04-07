@@ -49,8 +49,10 @@ group :development, :test do
   gem "factory_bot_rails"
   gem "faker"
   gem "rswag"
+  gem "simplecov-console", require: false
 end
 
 group :test do
   gem "shoulda-matchers"
+  gem "simplecov", require: false
 end

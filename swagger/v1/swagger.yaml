@@ -6,42 +6,22 @@ info:
 paths:
   "/api/v1/ingredients":
     get:
-      summary: List all ingredients
+      summary: list ingredients
       tags:
       - Ingredients
       responses:
         '200':
-          description: ingredients listed
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  type: object
-                  properties:
-                    id:
-                      type: integer
-                    name:
-                      type: string
-                    unit:
-                      type: string
-                    quantity:
-                      type: number
-                  required:
-                  - id
-                  - name
-                  - unit
-                  - quantity
+          description: successful
     post:
-      summary: Create a new ingredient
+      summary: create ingredient
       tags:
       - Ingredients
       parameters: []
       responses:
         '201':
-          description: ingredient created
+          description: created
         '422':
-          description: invalid request
+          description: unprocessable entity
       requestBody:
         content:
           application/json:
@@ -58,9 +38,9 @@ paths:
               - name
               - unit
               - quantity
-  "/api/v1/ingredients/{id}":
+  "/api/v1/ingredients/{id}/check_availability":
     get:
-      summary: Retrieve an ingredient
+      summary: check ingredient availability
       tags:
       - Ingredients
       parameters:
@@ -68,12 +48,40 @@ paths:
         in: path
         required: true
         schema:
-          type: integer
+          type: string
+      - name: quantity
+        in: query
+        schema:
+          type: number
       responses:
         '200':
-          description: ingredient found
-        '404':
-          description: ingredient not found
+          description: available
+  "/api/v1/ingredients/{id}/reduce_stock":
+    post:
+      summary: reduce stock of ingredient
+      tags:
+      - Ingredients
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: stock reduced
+        '422':
+          description: not enough stock
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                quantity:
+                  type: number
+              required:
+              - quantity
 servers:
 - url: https://{defaultHost}
   variables:
